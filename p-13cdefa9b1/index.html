@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Monday Catalog · $5,000</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm Japanese utility store, quiet and precise
+   IDEA: a store shelf + a running receipt that always shows what's left
+   PICTURE: real retailer product photos, large, on warm paper tiles
+   COLOUR/TYPE: sumi charcoal, olive, warm washi neutral; Zen Kaku Gothic + Inter
+   LAYOUT: sticky budget bar, filter row, photo grid, slide-in cart */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe7,#16171a);--card:light-dark(#fbf9f4,#202226);--ink:light-dark(#1f2023,#ece8df);--mute:light-dark(#6b6a64,#a29f96);--line:light-dark(#dcd6ca,#33353a);--olive:#5d6b3c;--olive2:light-dark(#e6e9d8,#2b3122);--char:#26282b;--warn:#b0452f;--ok:#4f6b3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",Inter,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--char);color:#ece8df;padding:10px max(4vw,14px)}
+.top .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+.brand{font-family:"Zen Kaku Gothic New";font-size:18px;font-weight:700;letter-spacing:.02em}
+.meter{flex:1 1 260px;max-width:520px}
+.meter .bar{height:8px;background:#3a3d41;border-radius:9px;overflow:hidden}
+.meter .fill{height:100%;background:#9aab6b;width:0;transition:width .3s}
+.meter.over .fill{background:#d7684f}
+.nums{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;margin-top:4px;color:#cfcabf}
+.nums b{color:#fff;font-weight:600}
+.cartbtn{background:#9aab6b;color:#1b1d12;border:0;border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px;cursor:pointer}
+.hero{padding:22px max(4vw,14px) 6px}
+.hero h1{font-size:clamp(26px,4vw,40px)}
+.hero p{color:var(--mute);max-width:70ch;margin:8px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,14px) 4px;scrollbar-width:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:40px;cursor:pointer}
+.tabs button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:8px max(4vw,14px)}
+.filters select,.filters input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;min-height:42px;font-size:16px}
+.alloc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:6px max(4vw,14px) 4px}
+.alloc div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.alloc i{display:block;height:4px;background:var(--line);border-radius:4px;margin-top:5px;overflow:hidden}
+.alloc i span{display:block;height:100%;background:var(--olive)}
+.alloc .x i span{background:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:14px max(4vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;position:relative}
+.ph img{width:100%;height:100%;object-fit:contain;padding:10px}
+.ph .noimg{padding:20px;text-align:center;color:#55544f;font-size:13.5px}
+.ph .noimg a{display:inline-block;margin-top:8px;background:var(--char);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none}
+.tag{position:absolute;top:10px;left:10px;background:var(--warn);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
+.tag.soft{background:var(--olive)}
+.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:18px;cursor:pointer;color:#26282b}
+.fav.on{color:var(--warn)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.b1{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.body h3{font-size:17px}
+.price{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.price b{font-size:20px}
+.price s{color:var(--mute)}
+.price em{font-style:normal;color:var(--ok);font-weight:600;font-size:13px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 9px;font-size:13px;min-height:34px;cursor:pointer}
+.sw button.on{border-color:var(--olive);background:var(--olive2);font-weight:600}
+.spec{font-size:13px;color:var(--mute)}
+.fit{font-size:13px;background:var(--olive2);border-radius:8px;padding:7px 9px}
+.meta{font-size:12.5px;color:var(--mute)}
+.verify{font-size:12px;color:var(--warn)}
+.act{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.act button,.act a{flex:1 1 auto;text-align:center;border-radius:10px;padding:10px;min-height:44px;font-weight:600;cursor:pointer;text-decoration:none;font-size:14px}
+.add{background:var(--char);color:#fff;border:0}
+.go{border:1px solid var(--line);background:transparent}
+.cmp{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.cmp input{width:18px;height:18px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dh button{border:0;background:transparent;font-size:24px;cursor:pointer;min-width:44px;min-height:44px}
+.dc{overflow-y:auto;padding:10px 16px;flex:1}
+.grp h4{margin:14px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.li{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.li img,.li .ni{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px}
+.li .n{font-size:13.5px;font-weight:600}.li .v{font-size:12px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+.tot{border-top:1px solid var(--line);padding:12px 16px;font-size:14px}
+.tot div{display:flex;justify-content:space-between;padding:2px 0}
+.tot .big{font-size:18px;font-weight:700}
+.tot .over{color:var(--warn);font-weight:700}
+.tot .btns{display:flex;gap:8px;margin-top:10px}
+.tot .btns button,.tot .btns a{flex:1;min-height:44px;border-radius:10px;border:0;background:var(--olive);color:#fff;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;display:grid;place-items:center}
+.tot .btns .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.cmpbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--char);color:#fff;border-radius:999px;padding:8px 8px 8px 16px;display:none;gap:10px;align-items:center;z-index:30}
+.cmpbar button{background:#9aab6b;border:0;border-radius:999px;padding:9px 14px;font-weight:600;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:none;place-items:center;padding:14px}
+.modal .box{background:var(--bg);border-radius:14px;max-width:960px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+.modal table{width:100%;border-collapse:collapse;font-size:13.5px}
+.modal td,.modal th{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+.modal img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:8px}
+.note{padding:0 max(4vw,14px) 40px;font-size:12.5px;color:var(--mute);max-width:90ch}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--olive);color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:60}
+:focus-visible{outline:2px solid #9aab6b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.body h3{font-size:15px}.price b{font-size:17px}.fit,.spec{font-size:12px}.act button,.act a{font-size:13px;padding:8px}}
+@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="row">
+  <div class="brand">道具店 · Manolo's Cyber Monday</div>
+  <div class="meter" id="meter"><div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="nums"><span>Budget <b>$5,000</b></span><span>Est. total <b id="tTot">$0</b></span><span>Left <b id="tLeft">$5,000</b></span><span>Saved <b id="tSave">$0</b></span></div></div>
+  <button class="cartbtn" id="openCart">Cart (<span id="cCount">0</span>)</button>
+</div></div>
+
+<div class="hero">
+  <h1>Your tropical-utility department store</h1>
+  <p>Prices checked Nov 30, 2026, and shipping to West Palm Beach, FL. Pick a colour to see that colourway, choose a size, and add it to your cart. Your remaining budget includes 7% Palm Beach County sales tax and estimated shipping. Deals that end today come first.</p>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="filters">
+  <select id="fBrand" aria-label="Brand"></select>
+  <select id="fRet" aria-label="Retailer"></select>
+  <select id="fPrice" aria-label="Max price"><option value="99999">Any price</option><option value="50">Under $50</option><option value="100">Under $100</option><option value="200">Under $200</option><option value="600">Under $600</option><option value="1600">Under $1,600</option></select>
+  <input id="fSize" placeholder="Size (e.g. S, 8)" aria-label="Size">
+  <select id="fSort" aria-label="Sort"><option value="urgent">Ending soonest</option><option value="low">Price ↑</option><option value="high">Price ↓</option><option value="disc">Biggest % off</option></select>
+</div>
+<div class="alloc" id="alloc"></div>
+<div class="grid" id="grid"></div>
+<p class="note">How to read this: "ETA" is an estimate based on each retailer's standard shipping to Florida (ordered by Dec 1). Confirm the delivery date at checkout before you buy. Items marked <span style="color:var(--warn)">verify</span> have a price or stock level that couldn't be confirmed live today. The Exceptions tab lists items that probably can't arrive by Dec 7 or can't be bought officially in the US. Nothing here places an order. Every button opens the retailer's own page.</p>
+
+<div class="cmpbar" id="cmpbar"><span id="cmpN">0 selected</span><button id="cmpGo">Compare</button></div>
+<div class="modal" id="modal"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="font-size:20px">Compare</h2><button id="mClose" style="border:0;background:none;font-size:26px;cursor:pointer;min-width:44px;min-height:44px">×</button></div><div id="mBody"></div></div></div>
+
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dh"><h2 style="font-size:20px">Cart · by retailer</h2><button id="closeCart" aria-label="Close">×</button></div>
+  <div class="dc" id="cartList"></div>
+  <div class="tot" id="tot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const U='https://image.uniqlo.com/UQ/ST3/us/imagesgoods/';
+const R=id=>'https://www.rei.com/media/product/'+id;
+const ON=p=>'https://images.ctfassets.net/hnk2vsx53n6l/'+p+'?w=800&h=800&fm=png&fit=pad';
+const W=p=>'https://i5.walmartimages.com/seo/'+p+'?odnHeight=640&odnWidth=640&odnBg=FFFFFF';
+const AL={wear:['Clothing & footwear',800],out:['Hiking, rain & beach',700],comp:['Computer & workstation',1800],dji:['DJI & video',800],ns:['Nintendo Switch 2',500]};
+const CATS=[['all','All'],['tech','Techwear'],['crew','Hiero & culture tees'],['shoes','Footwear'],['every','Everyday wear'],['rain','Rain gear'],['hike','Hiking & expedition'],['beach','Beach'],['comp','Computer'],['dji','DJI & film kit'],['ns','Switch 2'],['exc','Exceptions'],['fav','♥ Favorites']];
+const SHIP={'REI':[50,5.99],'Uniqlo':[99,7.95],'Kith':[999,10],'On':[0,0],'Amazon':[0,0],'Walmart':[35,6.99],'Target':[35,5.99],'Best Buy':[35,5.99],'B&H':[0,0],'Nike':[50,5],'Oaklandish':[75,8],'Disclosure':[999,8],'Redbubble':[999,6]};
+const S=['XS','S','M','L','XL'];
+const P=[
+// ---------- TECHWEAR
+{id:'acgss',tw:1,cat:'every',al:'wear',brand:'Nike ACG',name:'"Smith Summit" Cargo Pants',ret:'Nike',url:'https://www.nike.com/w/trousers-nikelab-8q3a9z9kb2rzcg8q',price:0,colors:[['See retailer','']],sizes:['XS','S','M'],spec:'Water-repellent, UV-protective nylon cargo with zip pockets. Shown at 34% off.',fit:'The main techwear or gorpcore pant. Relaxed and tapered at the ankle. XS–S for your build.',eta:'Dec 3–6',urg:2,verify:'Nike lists 34% off but no dollar price was readable. Check the price on Nike, then pick a size.'},
+{id:'acgtee',tw:1,cat:'every',al:'wear',brand:'Nike ACG',name:'Dri-FIT T-Shirt (IH1304-010)',ret:'Nike',url:'https://www.nike.com/t/acg-mens-dri-fit-t-shirt-IgUHkh9v/IH1304-010',price:44.97,was:60,colors:[['Black','']],sizes:['XS','S','M'],spec:'Quick-dry ACG tee. Price includes an extra 25% off code.',fit:'Relaxed ACG cut. XS reads as regular on a slim frame.',eta:'Dec 3–6',urg:2,verify:'The 25% code is applied in the bag.'},
+// ---------- FOOTWEAR
+{id:'ot66',cat:'shoes',al:'wear',brand:'Onitsuka Tiger',name:'Mexico 66 — White / Blue',ret:'Kith',url:'https://kith.com/collections/mens-footwear/products/onitsuka-tiger-mexico-66-white-blue',price:51,was:85,colors:[['White / Blue','https://kith.com/cdn/shop/products/OnitsukaTigerMexico66WhiteBlue-IDL408.0146.jpg?v=1589221392']],sizes:['7','7.5','8','8.5','9','9.5'],spec:'Leather upper, suede toe wrap, leather lining, thin rubber cupsole. Style DL408-0146.',fit:'Slim, low-profile shape that suits a slim build. Onitsuka runs about ½ size small, so go up ½ size.',eta:'Dec 3–5',urg:2,verify:'Final sale, no returns. Limit 2 per customer. Sizes not confirmed.'},
+{id:'ot66c',cat:'shoes',al:'wear',brand:'Onitsuka Tiger',name:'Mexico 66 — Cream / Mako Blue',ret:'Kith',url:'https://kith.com/collections/productsize-10-5/products/ot1183a201-115',price:55,was:110,colors:[['Cream / Mako Blue','']],sizes:['7','7.5','8','8.5','9'],spec:'Synthetic leather upper. Style 1183A201-115.',fit:'Same last as above. Go up ½ size.',eta:'Dec 3–5',urg:2,verify:'Kith sale price. Check that your size is in stock. Final sale.'},
+{id:'k14',tw:1,cat:'shoes',al:'wear',brand:'ASICS',name:'GEL-KAYANO 14 — Black / Pure Silver',ret:'Kith',url:'https://kith.com/collections/mens-footwear/products/ai1201a019-006',price:150,colors:[['Black / Pure Silver','https://kith.com/cdn/shop/files/AI1201A019-006-Front_4cc2b158-f4e8-47ef-bc9b-57ef5a25fc45.jpg?v=1753971632']],sizes:['7','7.5','8','8.5','9'],spec:'Late-2000s runner. GEL cushioning, TRUSSTIC support, reflective details.',fit:'True to size. The dark, silver techy look suits the urban-ninja palette.',eta:'Dec 3–5',urg:0,verify:'Full price ($150), not discounted.'},
+{id:'g1130',cat:'shoes',al:'wear',brand:'ASICS',name:'GEL-1130 — Oatmeal / Obsidian Grey',ret:'Kith',url:'https://kith.com/collections/gifts-for-him/products/asi1203b045-250',price:110,colors:[['Oatmeal / Obsidian Grey','https://kith.com/cdn/shop/files/1203B045_250_SR_RT_GLB.jpg?v=1786043272']],sizes:['7','7.5','8','8.5','9'],spec:'Mesh with synthetic overlays, heel GEL. Earth-tone colourway.',fit:'True to size. Breathable mesh works in Guayaquil heat.',eta:'Dec 3–5',urg:0,verify:'Full price.'},
+{id:'onst2',tw:1,cat:'shoes',al:'wear',brand:'On',name:'Cloudsurfer Trail 2',ret:'On',url:'https://www.on.com/en-us/products/cloudsurfer-trail-2-m-3mf3022/mens/black-eclipse-shoes-3MF30220106',price:125,was:170,colors:[['Black / Eclipse',ON('5rwaYEXaP0u5RfEOaSWMSp/7572e13d28d49067dc15cb3f5a9aff0a/52f5eb248d88aa7122e5d69a386fe1c81cf308a0.png')]],sizes:['7','7.5','8','8.5','9'],spec:'Trail runner with lugged outsole. All black.',fit:'All-black trail shoe that works for muddy Chongón trails and the city.',eta:'Dec 2–4',urg:3},
+{id:'onsoma',cat:'shoes',al:'wear',brand:'On',name:'Cloudsoma — Sandstone / Tangerine',ret:'On',url:'https://www.on.com/en-us/products/cloudsoma-m-3mf3065/mens/sandstone-tangerine-shoes-3MF30653144',price:90,was:180,colors:[['Sandstone / Tangerine',ON('K95W77fVVP1FpPsoPckFZ/a03410b7bd357f35578c03f1c4957b11/387c804e4b563352ec8aaa81c2bc77e0fbe2b22c.png')]],sizes:['7','7.5','8','8.5','9'],spec:'Trail running, short distances, all terrain.',fit:'50% off. Sand colourway for coastal and gorpcore looks.',eta:'Dec 2–4',urg:3},
+{id:'onultra',cat:'shoes',al:'wear',brand:'On',name:'Cloudultra 3 — Linen / Safari',ret:'On',url:'https://www.on.com/en-us/products/cloudultra-3-m-3mf3023/mens/linen-safari-shoes-3MF30234882',price:95,was:190,colors:[['Linen / Safari',ON('2tfBMnbE2JpD98pqUgMEoj/9ee174b2758284f2b2fa3d445c315952/54451d22eb2822102e3993edf7df456a39043bc9.png')]],sizes:['7','7.5','8','8.5','9'],spec:'Long-distance trail shoe with a protective rock plate.',fit:'Half price. Linen and safari earth tones fit the Rosolie-expedition look.',eta:'Dec 2–4',urg:3},
+{id:'onmon2',cat:'shoes',al:'wear',brand:'On',name:'Cloudmonster 2 — Mineral / Aloe',ret:'On',url:'https://www.on.com/en-us/products/cloudmonster-2-m-3me1012/mens/mineral-aloe-shoes-3ME10122078',price:105,was:180,colors:[['Mineral / Aloe',ON('4strWwDIkvzoByWU3ssT1f/8108cb7e3ca7d0a38307bff512f5993c/gdb6ojgpz00wslnbnpnf.png')]],sizes:['7','7.5','8','8.5','9'],spec:'Max-cushion road shoe.',fit:'Comfortable for all-day walking.',eta:'Dec 2–4',urg:3},
+{id:'oncw',cat:'shoes',al:'wear',brand:'On',name:'Cloud 6 Waterproof (rain sneaker)',ret:'On',url:'https://www.on.com/en-us/shop',price:140,was:180,colors:[['Black','']],sizes:['7','7.5','8','8.5','9'],spec:'Waterproof membrane, slip-on speed laces.',fit:'Clean rain sneaker for city downpours.',eta:'Dec 2–4',urg:1,verify:'$140 deal per DealNews (runs through Dec 31). Search "Cloud 6 Waterproof" on on.com.'},
+{id:'keen',cat:'shoes',al:'out',brand:'KEEN',name:'Newport H2 Sandals',ret:'REI',url:'https://www.rei.com/product/707782/keen-newport-h2-sandals-mens',price:97.49,was:130,colors:[['Black',R('707782')]],sizes:['8','8.5','9','9.5','10'],spec:'Quick-dry webbing, toe protection, bungee lace.',fit:'Runs about ½ size small. Sizes 7 and 7.5 are sold out, so 8 is the smallest available.',eta:'Dec 3–5',urg:2,ends:'Dec 7'},
+{id:'xtra',cat:'shoes',al:'out',brand:'XTRATUF',name:'6" Ankle Deck Boots (mangrove / swamp)',ret:'REI',url:'https://www.rei.com/product/158107/xtratuf-6-ankle-deck-boots-mens',price:86.19,was:115,colors:[['Several colours',R('158107')]],sizes:['7','8','9','10'],spec:'100% waterproof rubber, slip-resistant sole, 6" shaft. Antimicrobial lining.',fit:'Order up on half sizes. Light enough for hot, muddy mangrove days.',eta:'Dec 3–5',urg:2,ends:'Dec 7'},
+{id:'merrell',cat:'shoes',al:'out',brand:'Merrell',name:'Moab Speed 2 Hiking Shoes',ret:'REI',url:'https://www.rei.com/product/C04402',price:107.97,was:145,colors:[['See retailer',R('C04402')]],sizes:['7','8','9'],spec:'Light mesh hiker with Vibram outsole.',fit:'Breathable, quick-draining hiker for dry-forest trails.',eta:'Dec 3–5',urg:1},
+{id:'altra',cat:'shoes',al:'out',brand:'Altra',name:'Lone Peak 9 Waterproof Low',ret:'REI',url:'https://www.rei.com/product/242778',price:115.43,was:165,colors:[['See retailer',R('242778')]],sizes:['7','8','9'],spec:'Wide toe box, zero drop, waterproof.',fit:'Good for long muddy days.',eta:'Dec 3–5',urg:1},
+{id:'cn',cat:'shoes',al:'wear',brand:'Reebok',name:'Classic Nylon',ret:'Target',url:'https://www.target.com/p/-/A-83207605',price:52.5,was:75,colors:[['See retailer','']],sizes:['7','7.5','8','8.5'],spec:'Nylon and suede upper, terry lining. A 1980s runner.',fit:'True to size and lightweight. A good everyday retro option.',eta:'Dec 3–6',urg:0,verify:'Sale price from Target, not confirmed today.'},
+{id:'cc85',cat:'shoes',al:'wear',brand:'Reebok',name:'Club C 85',ret:'Amazon',url:'https://www.amazon.com/s?k=reebok+club+c+85+men',price:45,was:85,colors:[['See retailer','']],sizes:['7','7.5','8'],spec:'Leather court shoe with a terry-lined collar.',fit:'Runs about ½ size big.',eta:'Dec 2–4',urg:0,verify:'Price is from a 2026 Slickdeals post. Amazon prices change by size and colour.'},
+// ---------- EVERYDAY
+{id:'airism',cat:'every',al:'wear',brand:'Uniqlo',name:'AIRism Cotton T-Shirt',ret:'Uniqlo',url:'https://www.uniqlo.com/us/en/products/E474244-000/00',price:19.9,colors:[['Black',U+'474244/item/usgoods_09_474244_3x4.jpg'],['Olive',U+'474244/item/usgoods_57_474244_3x4.jpg'],['Gray',U+'474244/item/usgoods_07_474244_3x4.jpg'],['Navy',U+'474244/item/usgoods_69_474244_3x4.jpg'],['White',U+'474244/item/usgoods_00_474244_3x4.jpg']],sizes:['XS','S','M','L'],spec:'Regular fit, quick-dry AIRism inside with a cotton look, odour control.',fit:'Regular fit, so XS–S for a slim 5\'3" build. S hits about mid-hip. Buy 3–4.',eta:'Dec 4–7',urg:0,verify:'Usual US price. Uniqlo shipping is free from $99.'},
+{id:'linen',cat:'every',al:'wear',brand:'Uniqlo',name:'Premium Linen Shirt (long sleeve)',ret:'Uniqlo',url:'https://www.uniqlo.com/us/en/products/E485689-000/00',price:49.9,colors:[['Natural',U+'485689/item/usgoods_30_485689_3x4.jpg'],['Olive',U+'485689/item/usgoods_57_485689_3x4.jpg'],['Navy',U+'485689/item/usgoods_69_485689_3x4.jpg'],['Black',U+'485689/item/usgoods_09_485689_3x4.jpg']],sizes:['XS','S','M'],spec:'100% European linen, regular fit.',fit:'XS gives a clean regular fit. Roll the sleeves in the heat. Works for social and work settings.',eta:'Dec 4–7',urg:0,verify:'Usual US price. Some colour photos may not load if that colour is not sold in the US.'},
+{id:'gram',cat:'every',al:'wear',brand:'Gramicci',name:'Gramicci Pants (original 1982)',ret:'REI',url:'https://www.rei.com/product/252981/gramicci-gramicci-pants-mens',price:74.99,was:100,colors:[['Olive',R('252981')]],sizes:['S','M','L'],spec:'Relaxed straight leg, built-in webbing belt, gusseted crotch. 32" inseam (REI).',fit:'Relaxed and straight, as you like. A 32" inseam on 5\'3" will stack or need about 2–3" hemmed. Size S.',eta:'Dec 3–5',urg:2,ends:'Dec 7',verify:'XS and Black are sold out.'},
+{id:'gadget',tw:1,cat:'every',al:'wear',brand:'Gramicci',name:'Gadget Pants (cargo)',ret:'REI',url:'https://www.rei.com/product/252980',price:86.19,was:115,colors:[['See retailer',R('252980')]],sizes:['XS','S','M'],spec:'Relaxed cargo with webbing belt and gusset.',fit:'Full-length cargo pant. Expect it to stack at the ankle, or hem it 2".',eta:'Dec 3–5',urg:2,ends:'Dec 7'},
+{id:'zion',cat:'every',al:'wear',brand:'prAna',name:'Stretch Zion Cargo Relaxed Pants',ret:'REI',url:'https://www.rei.com/product/C08040',price:80.99,was:108,colors:[['See retailer',R('C08040')]],sizes:['28','30','32'],spec:'Nylon stretch, DWR, UPF 50+, relaxed cargo.',fit:'Quick-drying and relaxed. Look for the 30" or short inseam to avoid hemming.',eta:'Dec 3–5',urg:1},
+{id:'ferrosi',tw:1,cat:'every',al:'out',brand:'Outdoor Research',name:'Ferrosi Pants',ret:'REI',url:'https://www.rei.com/product/244516',price:82.49,was:110,colors:[['See retailer',R('244516')]],sizes:['XS','S','M'],spec:'Light softshell nylon, very breathable.',fit:'Techwear-style pant. A short inseam is available.',eta:'Dec 3–5',urg:3,ends:'Today'},
+{id:'dirtbag',cat:'every',al:'wear',brand:'Black Diamond',name:'Dirtbag Pants',ret:'REI',url:'https://www.rei.com/product/241981',price:49.43,was:99,colors:[['See retailer',R('241981')]],sizes:['28','30','32'],spec:'Stretch canvas climbing pant, gusseted.',fit:'Half price, with a Gramicci-like climbing vibe.',eta:'Dec 3–5',urg:1},
+{id:'baggies',cat:'beach',al:'out',brand:'Patagonia',name:'Baggies Longs 7"',ret:'REI',url:'https://www.rei.com/product/242830',price:75,colors:[['Cover Green',R('242830')],['Forge Grey',R('242830')],['Tidepool Blue',R('242830')]],sizes:['XS','S','M'],spec:'Quick-dry recycled nylon, mesh liner, 7" inseam. Works as swim or hybrid shorts.',fit:'A 7" inseam on 5\'3" sits just above or at the knee. XS–S. Black is sold out.',eta:'Dec 3–5',urg:0,verify:'Full price. Per-colour photos aren\'t available, so the same REI photo is shown for every colour.'},
+// ---------- RAIN
+{id:'antora',tw:1,cat:'rain',al:'out',brand:'The North Face',name:'Antora Rain Hoodie',ret:'REI',url:'https://www.rei.com/product/236395',price:69.83,was:140,colors:[['See retailer',R('236395')]],sizes:['XS','S','M'],spec:'2.5L DryVent waterproof, seam-sealed, hood.',fit:'Regular fit, so S. A clean everyday rain shell. It has no pit zips.',eta:'Dec 3–5',urg:1,verify:'The lowest price ($69.83) is for some colours or sizes only.'},
+{id:'altav',cat:'rain',al:'out',brand:'The North Face',name:'Alta Vista Rain Jacket',ret:'REI',url:'https://www.rei.com/product/236398',price:79.83,was:160,colors:[['See retailer',R('236398')]],sizes:['XS','S','M'],spec:'Waterproof breathable shell with pit zips.',fit:'Pit zips matter in humid Amazon rain.',eta:'Dec 3–5',urg:1,verify:'The lowest price is for some colours or sizes only.'},
+{id:'beta',tw:1,cat:'rain',al:'out',brand:"Arc'teryx",name:'Beta Jacket (GORE-TEX)',ret:'REI',url:'https://www.rei.com/product/228617',price:320,was:400,colors:[['See retailer',R('228617')]],sizes:['XS','S','M'],spec:'3L GORE-TEX ePE, helmet-compatible hood.',fit:'The most "aesthetic" rain shell in the techwear look. Trim fit, so S.',eta:'Dec 3–5',urg:1},
+{id:'strato',tw:1,cat:'rain',al:'out',brand:'Outdoor Research',name:'Stratoburst Stretch Rain Jacket',ret:'REI',url:'https://www.rei.com/product/230796',price:131.19,was:175,colors:[['See retailer',R('230796')]],sizes:['XS','S','M'],spec:'Stretch 2.5L, very breathable.',fit:'Quiet and stretchy. Good for filming in rain.',eta:'Dec 3–5',urg:1},
+{id:'precip',cat:'rain',al:'out',brand:'Marmot',name:'PreCip Eco Rain Jacket',ret:'REI',url:'https://www.rei.com/product/249784',price:96.73,was:130,colors:[['See retailer',R('249784')]],sizes:['XS','S','M'],spec:'NanoPro 2.5L with pit zips. Packable.',fit:'Classic packable shell for your bag.',eta:'Dec 3–5',urg:1},
+{id:'hh',tw:1,cat:'rain',al:'out',brand:'Helly Hansen',name:'Momentum 3L Stretch Jacket',ret:'REI',url:'https://www.rei.com/product/C07333',price:159.87,was:265,colors:[['See retailer',R('C07333')]],sizes:['S','M'],spec:'3-layer stretch waterproof.',fit:'40% off. A minimal, technical look.',eta:'Dec 3–5',urg:1},
+// ---------- HIKE / EXPEDITION
+{id:'vidda',cat:'hike',al:'out',brand:'Fjällräven',name:'Vidda Pro Ventilated Trousers',ret:'REI',url:'https://www.rei.com/product/229159',price:132.99,was:190,colors:[['See retailer',R('229159')]],sizes:['44','46','48'],spec:'G-1000 with vents. Expedition trouser.',fit:'The closest to Paul Rosolie jungle trousers. Short lengths are available. EU 44 is about a 28" waist.',eta:'Dec 3–5',urg:3,ends:'Today'},
+{id:'sahara',cat:'hike',al:'out',brand:'REI Co-op',name:'Sahara Convertible Pants',ret:'REI',url:'https://www.rei.com/product/236065',price:44.93,was:89.95,colors:[['See retailer',R('236065')]],sizes:['XS','S','M'],spec:'Nylon, UPF 50+, zip-off legs.',fit:'Half price. Zip off for river crossings. Short inseam is available.',eta:'Dec 3–5',urg:1},
+{id:'shoodie',cat:'hike',al:'out',brand:'REI Co-op',name:'Sahara Shade Hoodie (UPF)',ret:'REI',url:'https://www.rei.com/product/185196',price:20.93,was:59.95,colors:[['See retailer',R('185196')]],sizes:['XS','S','M'],spec:'UPF 50+ sun hoodie, quick-dry.',fit:'Great value for sun on the coast and in boats. S.',eta:'Dec 3–5',urg:1,verify:'Price runs $20.93–$44.89 depending on colour.'},
+{id:'sshirt',cat:'hike',al:'out',brand:'REI Co-op',name:'Sahara Long-Sleeve Shirt',ret:'REI',url:'https://www.rei.com/product/235874',price:52.39,was:69.95,colors:[['See retailer',R('235874')]],sizes:['XS','S','M'],spec:'Vented expedition button-up, UPF 50+.',fit:'Your "expedition shirt" for filming in the forest.',eta:'Dec 3–5',urg:1},
+// ---------- HIERO & CULTURE
+{id:'hfor',cat:'crew',al:'wear',brand:'Hieroglyphics',name:'Hiero Classic Logo Tee',ret:'Oaklandish',url:'https://www.oaklandish.com/collections/hieroglyphics-men/products/hiero-classic-logo-tee-forest',price:38,colors:[['Forest','https://www.oaklandish.com/cdn/shop/products/HieroForest_Flat-FIXED_GryBkg.jpg?v=1646936378&width=900'],['Army olive','https://www.oaklandish.com/cdn/shop/products/m_hiero20_logo_tee_army_flat1_900x900_6d43b6c8-3c2a-4dad-8024-03e3a0e40b2f.jpg?v=1620690695&width=900'],['Black / white logo','https://www.oaklandish.com/cdn/shop/products/m_hiero20_logo_tee_black_white_flat1_900x900_3f18b5a4-2a31-42fa-ae64-92d215ab4e70.jpg?v=1620691119&width=900'],['Black / grey logo','https://www.oaklandish.com/cdn/shop/products/m_hiero20_logo_tee_black_black_flat1_900x900_da020a4f-82f2-4959-adce-7100a23c35e3.jpg?v=1620690761&width=900']],sizes:['S','M','L'],spec:'The classic Hiero eye (third-eye) logo. 100% cotton, classic fit.',fit:'Classic fit, so S is regular on a slim 5\'3" frame. Forest and army green match your earth tones.',eta:'Dec 4–7',urg:0,verify:'Each colour is a separate Oaklandish page. Pick the colour on the site. The official artist-owned store is shophiero.com.'},
+{id:'hcamo',cat:'crew',al:'wear',brand:'Hieroglyphics',name:'Hiero Classic Camo Logo Tee',ret:'Oaklandish',url:'https://www.oaklandish.com/collections/hieroglyphics-men/products/hiero-classic-camo-logo-tee-khaki',price:38,colors:[['Khaki / sand camo','https://www.oaklandish.com/cdn/shop/files/hiero_classic_logo_camo_sand.png?v=1756328756&width=900'],['Black / digital camo','https://www.oaklandish.com/cdn/shop/files/hiero_classic_logo_digi_camo.png?v=1756328752&width=900']],sizes:['S','M','L'],spec:'Camo-filled Hiero logo, 100% cotton.',fit:'The khaki camo version mixes Hiero with a utility look.',eta:'Dec 4–7',urg:0},
+{id:'hbold',cat:'crew',al:'wear',brand:'Hieroglyphics',name:'Hiero Bold Heavy Tee',ret:'Oaklandish',url:'https://www.oaklandish.com/collections/hieroglyphics-men/products/hiero-bold-heavy-tee-black',price:45,colors:[['Black','https://www.oaklandish.com/cdn/shop/files/hiero_bold_heavy_tee_black_front.png?v=1738631862&width=900']],sizes:['S','M'],spec:'Boxy heavyweight 7.1 oz carded cotton.',fit:'Boxy and heavy, so it reads oversized. Pick S, not M. Hot for Guayaquil afternoons.',eta:'Dec 4–7',urg:0},
+{id:'hfaces',cat:'crew',al:'wear',brand:'Hieroglyphics',name:'Faces of Hieroglyphics Tee',ret:'Oaklandish',url:'https://www.oaklandish.com/collections/hieroglyphics-men/products/hiero-members-tee-black',price:38,colors:[['Vintage black','https://www.oaklandish.com/cdn/shop/files/faces_of_hiero_flat_vtg_black.png?v=1756420613&width=900']],sizes:['S','M','L'],spec:'Crew portraits: Del, Souls of Mischief, Casual, Pep Love, Domino.',fit:'Classic fit. The most "crew" shirt of the set.',eta:'Dec 4–7',urg:0},
+{id:'hturn',cat:'crew',al:'wear',brand:'Hieroglyphics',name:'Hiero Turntable Tee',ret:'Oaklandish',url:'https://www.oaklandish.com/collections/hieroglyphics-men/products/hiero-turntable-tee-black',price:38,colors:[['Black','https://www.oaklandish.com/cdn/shop/files/hiero_turntable_flat.png?v=1734124257&width=2000']],sizes:['S','M','L'],spec:'Turntable graphic, cotton.',fit:'Classic fit.',eta:'Dec 4–7',urg:0},
+{id:'bte',tw:0,cat:'crew',al:'wear',brand:'Disclosure',name:'Big Tree ENERGY Tee — Black',ret:'Disclosure',url:'https://shopus.disclosureofficial.com/products/big-tree-energy-t-shirt-black-digital-album',price:35,colors:[['Black','']],sizes:['S','M','L'],spec:'Tree logo on the chest, large tree on the back. Mid-weight 190 gsm ringspun cotton. Includes the ENERGY digital album.',fit:'Relaxed European fit, so S. This is the "Big Tree ENERGY" line from the DJ and electronic duo Disclosure.',eta:'Dec 4–8',urg:0,verify:'This is likely the shirt you meant, but it\'s from their 2020 ENERGY era, so it may be sold out. Shipping time is unknown. Also listed below: indie Big Tree Energy designs on Redbubble and Etsy.'},
+{id:'bte2',cat:'crew',al:'wear',brand:'Indie artist',name:'"Big Tree Energy" Tee (Redbubble)',ret:'Redbubble',url:'https://www.redbubble.com/shop/big+tree+t-shirts',price:14.94,colors:[['Many colours','']],sizes:['XS','S','M','L'],spec:'Independent artist designs, printed on demand, sizes XS–5XL. Etsy has more versions too (forest and pine designs).',fit:'Choose the "classic" fit, not "relaxed", for a regular cut.',eta:'Dec 6–10',urg:0,verify:'Print-on-demand may not arrive by Dec 7.'},
+{id:'bkb',cat:'exc',al:'wear',brand:'Brooklyn Boulders / Bouldering Project',name:'Climbing gym tees',ret:'Bouldering Project',url:'https://boulderingproject.com/retail-at-mbp/',price:0,colors:[['—','']],sizes:['—'],spec:'Brooklyn Boulders\' former Brooklyn gym now runs as Bouldering Project Brooklyn. Their apparel (tees, beanies) is sold in the gym pro shops.',fit:'No online store with shipping was found. Ask the Brooklyn location by phone or Instagram whether they can ship a tee to West Palm Beach.',eta:'—',urg:0,verify:'Not available online.'},
+// ---------- FILM KIT
+{id:'pdsling',cat:'dji',al:'dji',brand:'Peak Design',name:'Everyday Sling V2 (camera sling)',ret:'REI',url:'https://www.rei.com/b/peak-design/c/photography',price:95.99,was:119.95,colors:[['See retailer','']],sizes:['6L','10L'],spec:'Padded camera sling with origami dividers. Fits a Pocket 4P, Mic 3, ND set and drone batteries.',fit:'The daily filming bag for a slim frame. 6L is the right size for a pocket-camera kit.',eta:'Dec 3–5',urg:3,ends:'Dec 2',verify:'$95.99 is the 6L size. 10L costs more.'},
+{id:'pdshell',cat:'dji',al:'dji',brand:'Peak Design',name:'Shell Camera Rain Cover (Small)',ret:'REI',url:'https://www.rei.com/b/peak-design/c/photography',price:35.99,was:44.95,colors:[['Black','']],sizes:['Small'],spec:'Form-fitting weatherproof cover for a camera.',fit:'Camera rain protection for Amazon downpours.',eta:'Dec 3–5',urg:3,ends:'Dec 2'},
+{id:'pdmob',cat:'dji',al:'dji',brand:'Peak Design',name:'Mobile Tripod',ret:'REI',url:'https://www.rei.com/b/peak-design/c/photography',price:63.99,was:79.95,colors:[['Black','']],sizes:['—'],spec:'MagSafe-compatible pocket tripod.',fit:'Locks off iPhone 17 Pro time-lapses and B-roll.',eta:'Dec 3–5',urg:3,ends:'Dec 2'},
+{id:'pdout',cat:'dji',al:'out',brand:'Peak Design',name:'Outdoor Sling 7L',ret:'REI',url:'https://www.rei.com/b/peak-design/c/packs-and-bags/f/scd-deals',price:71.89,was:89.95,colors:[['See retailer','']],sizes:['7L'],spec:'Weatherproof outdoor sling.',fit:'A lighter, more weatherproof option for hiking.',eta:'Dec 3–5',urg:2,ends:'Dec 8'},
+{id:'pdtt',cat:'dji',al:'dji',brand:'Peak Design',name:'Travel Tripod (Aluminum)',ret:'B&H',url:'https://www.bhphotovideo.com/c/search?q=peak%20design%20travel%20tripod',price:322,was:379,colors:[['Black','']],sizes:['Aluminum'],spec:'Packs to water-bottle size, 3.4 lb.',fit:'For interviews and locked-off documentary shots. Add it only if the budget allows.',eta:'Dec 2–4',urg:1,verify:'$322 was the earlier B&H Black Friday price. Check today\'s price.'},
+{id:'msdx',cat:'ns',al:'ns',brand:'SanDisk',name:'microSD Express 256GB (Switch 2)',ret:'Amazon',url:'https://www.amazon.com/s?k=sandisk+microsd+express+256gb',price:59,was:80,colors:[['—','']],sizes:['256GB'],spec:'microSD Express. Switch 2 only accepts Express cards for games.',fit:'Must-have storage for Switch 2.',eta:'Dec 2–4',urg:1,verify:'DealNews price. Not confirmed today.'},
+// ---------- COMPUTER
+{id:'mm5p',cat:'comp',al:'comp',brand:'Apple',name:'Mac mini M5 Pro — 24GB / 512GB',ret:'Amazon',url:'https://www.amazon.com/s?k=Mac+mini+M5+Pro+24GB+512GB',alt:'Also at B&H for $1,549',price:1549,was:1699,colors:[['Silver',W('Apple-Mac-mini-Apple-M6-chip-w-12-core-CPU-12-core-GPU-16GB-256GB-SSD-MHQK4LL-A-2026_ddac7e2d-3e38-4b5b-af61-4d4d6f987a89.bea82e11b9904ee42e54791737b29920.jpeg')]],sizes:['24GB / 512GB'],spec:'M5 Pro 15-core CPU, 16-core GPU, 24GB unified memory, 512GB SSD, Thunderbolt 5 ×3, 10Gb Ethernet, HDMI, Wi-Fi 7.',fit:'Best pick for 4K/HDR editing in Final Cut or Resolve, local AI, and running unattended (silent and low power). Turn on "Start up automatically after a power failure" for Splashtop. Add a T9 SSD for footage.',eta:'Dec 2–4',urg:3,verify:'Photo shows the Mac mini enclosure. Price confirmed by MacRumors and AppleInsider coverage today.'},
+{id:'mm6',cat:'comp',al:'comp',brand:'Apple',name:'Mac mini M6 — 24GB / 512GB',ret:'Amazon',url:'https://www.amazon.com/s?k=Mac+mini+M6+24GB+512GB',price:1149,was:1299,colors:[['Silver',W('Apple-Mac-mini-Apple-M6-chip-w-12-core-CPU-12-core-GPU-16GB-256GB-SSD-MHQK4LL-A-2026_ddac7e2d-3e38-4b5b-af61-4d4d6f987a89.bea82e11b9904ee42e54791737b29920.jpeg')]],sizes:['24GB / 512GB'],spec:'M6 12-core CPU, 12-core GPU, 24GB, 512GB SSD.',fit:'Value pick. It handles 4K editing well and leaves about $650 more for the camera and clothes. Use external SSDs for media.',eta:'Dec 2–4',urg:3,verify:'9to5Mac lists $1,149. Cult of Mac lists $1,199.'},
+{id:'mm6b',cat:'comp',al:'comp',brand:'Apple',name:'Mac mini M6 — 16GB / 256GB',ret:'B&H',url:'https://www.bhphotovideo.com/c/search?q=mac%20mini%20m6',price:769,was:899,colors:[['Silver',W('Apple-Mac-mini-Apple-M6-chip-w-12-core-CPU-12-core-GPU-16GB-256GB-SSD-MHQK4LL-A-2026_ddac7e2d-3e38-4b5b-af61-4d4d6f987a89.bea82e11b9904ee42e54791737b29920.jpeg')]],sizes:['16GB / 256GB'],spec:'M6 base model.',fit:'Budget remote box. 16GB is tight for AI work and heavy editing.',eta:'Dec 2–4',urg:3,verify:'Includes an in-cart $10 coupon at B&H.'},
+{id:'studio',cat:'comp',al:'comp',brand:'Apple',name:'Mac Studio M5 Max — 36GB / 512GB',ret:'Amazon',url:'https://www.amazon.com/s?k=Mac+Studio+M5+Max',price:2299,was:2499,colors:[['Silver','']],sizes:['36GB / 512GB'],spec:'M5 Max 18-core CPU, 32-core GPU, 36GB, 512GB.',fit:'Fastest option, but it uses about 46% of the total budget.',eta:'Dec 2–4',urg:2},
+{id:'mba',cat:'comp',al:'comp',brand:'Apple',name:'MacBook Air 13" M5 — 16GB / 1TB',ret:'Amazon',url:'https://www.amazon.com/s?k=MacBook+Air+M5+16GB+1TB',price:1199,was:1599,colors:[['Midnight','']],sizes:['16GB / 1TB'],spec:'M5, 16GB, 1TB, 13.6" display. Fanless.',fit:'All-time low and portable. It\'s fanless, so it\'s weaker for long renders and less ideal as an always-on remote machine.',eta:'Dec 2–4',urg:3},
+{id:'cpz',cat:'comp',al:'comp',brand:'CyberPowerPC',name:'Ryzen 7 9850X3D · RTX 5080 · 32GB · 2TB',ret:'Best Buy',url:'https://www.bestbuy.com/product/cyberpowerpc-gaming-desktop-amd-ryzen-7-9850x3d-2026-nvidia-geforce-rtx-5080-16gb-32gb-ddr5-memory-2tb-ssd-storage-black/J3L7GQWQ6Y',price:3399.99,colors:[['Black','']],sizes:['32GB / 2TB'],spec:'RTX 5080 16GB, Ryzen 7 9850X3D, 32GB DDR5, 2TB SSD. Sold and shipped by Adorama.',fit:'Strong for CUDA AI and Resolve, but well over the $1,800 computer allocation. No RTX 5080 desktop under $2,000 could be confirmed today.',eta:'Dec 3–7',urg:1,verify:'Listed for comparison. Not a recommended deal.'},
+{id:'t9',cat:'comp',al:'comp',brand:'Samsung',name:'T9 Portable SSD 2TB',ret:'Amazon',url:'https://www.amazon.com/s?k=Samsung+T9+2TB',price:349.99,was:490,colors:[['Black','']],sizes:['2TB'],spec:'USB 3.2 Gen 2×2, up to 2,000 MB/s. 3 m drop rated. 5-year warranty.',fit:'Edit footage directly from it. Rugged enough for field trips.',eta:'Dec 2–4',urg:1,verify:'$349.99 Black Friday price (PCWorld). SSD prices are high in 2026.'},
+{id:'ups',cat:'comp',al:'comp',brand:'APC',name:'Back-UPS Pro 1500VA Sine Wave (BR1500MS2)',ret:'Walmart',url:'https://www.walmart.com/ip/APC-UPS-1500VA-900W-Sine-Wave-UPS-Battery-Backup-Black-BR1500MS2/306058241',price:299.99,colors:[['Black','']],sizes:['1500VA'],spec:'1500VA / 900W pure sine wave, AVR, 10 outlets, USB-C charging, LCD.',fit:'Essential if the computer runs unattended. It rides through Guayaquil power cuts. US 120V matches Ecuador\'s 120V.',eta:'Dec 3–5',urg:0,verify:'$299.99 at Walmart. Staples lists $339.99.'},
+// ---------- DJI
+{id:'mic3',cat:'dji',al:'dji',brand:'DJI',name:'DJI Mic 3 (2 TX + 1 RX + Charging Case)',ret:'Walmart',url:'https://www.walmart.com/ip/DJI-Mic-3-2-Person-Advanced-Mini-2-4GHz-Wireless-Microphone-System-with-Charging-Case/17735554363',price:272.83,was:329,colors:[['Black',W('DJI-Mic-3-2-Person-Advanced-Mini-2-4GHz-Wireless-Microphone-System-with-Charging-Case_4d2b4de1-4383-4e84-9353-7d3e94ea225e.70fcfe38c3d81690422025d49dfe7be1.jpeg')]],sizes:['2TX+1RX'],spec:'32-bit float internal recording, timecode, 2.4/5 GHz, 400 m range, 28 h with case. Connects directly to the Pocket 4P and iPhone (USB-C).',fit:'Your core interview kit. Compare Amazon too, where it has sold for $219–$259 this year.',eta:'Dec 3–6',urg:1,verify:'Walmart marketplace seller. Check the seller rating before buying.'},
+{id:'p3',cat:'dji',al:'dji',brand:'DJI',name:'Osmo Pocket 3 Creator Combo + Mic Mini',ret:'Walmart',url:'https://www.walmart.com/c/kp/dji-pocket',price:510,colors:[['Black',W('DJI-Osmo-Pocket-3-Creator-Combo-1-CMOS-4K-Resolution-120fps-Vlog-Camera-3-Axis-Stabilization-Face-Object-Tracking-with-Mic-Mini-Transmitter_85527aa3-eac0-46bb-9a7f-ec59c4d7ebce.886ece3928bbf51a5a90fb84f566ec41.jpeg')]],sizes:['Creator'],spec:'1" CMOS, 4K/120, 3-axis gimbal, rotating screen.',fit:'Officially sold in the US and arrives on time. Pick this only if you skip the Pocket 4P (see Exceptions).',eta:'Dec 3–6',urg:0,verify:'Walmart listing. Confirm the seller.'},
+// ---------- SWITCH
+{id:'ns2mk',cat:'ns',al:'ns',brand:'Nintendo',name:'Switch 2 + Mario Kart World Bundle',ret:'Amazon',url:'https://www.amazon.com/s?k=Nintendo+Switch+2+Mario+Kart+World+Bundle',alt:'Same $499 at Walmart and Best Buy',price:499,was:549.99,colors:[['Standard','https://pisces.bbystatic.com/image2/BestBuy_US/images/products/e08686b2-e36e-432e-aa35-0cc25087ad60.jpg;maxHeight=640;maxWidth=640?format=webp']],sizes:['Bundle'],spec:'Console, Mario Kart World (digital), and 3 months of Nintendo Switch Online.',fit:'Best Switch 2 deal today. The game is effectively free.',eta:'Dec 2–4',urg:3},
+{id:'ns2',cat:'ns',al:'ns',brand:'Nintendo',name:'Switch 2 console only',ret:'Amazon',url:'https://www.amazon.com/s?k=Nintendo+Switch+2+console',alt:'Woot (Amazon-owned) had it for $459',price:459,colors:[['Standard','']],sizes:['Console'],spec:'Console only.',fit:'Only worth it if you don\'t want Mario Kart.',eta:'Dec 3–6',urg:3,verify:'Woot price. Confirm it ships to Florida in time.'},
+// ---------- EXCEPTIONS
+{id:'p4p',cat:'exc',al:'dji',brand:'DJI',name:'Osmo Pocket 4P — Standard Combo',ret:'Amazon',url:'https://www.amazon.com/s?k=DJI+Osmo+Pocket+4P',price:663,colors:[['Black','']],sizes:['Standard','Vlog'],spec:'1" LOFIC main (17-stop DR, D-Log 2) plus 60mm 3× tele, 4K/240, 107 GB built-in storage.',fit:'Not officially sold in the US (DJI is on the FCC Covered List). Options: (1) Amazon US third-party grey import, about $663 last seen, no US warranty, so check the seller carefully. (2) DJI Canada store, US$619, which ships to Canada addresses only. (3) Mexico and Colombia authorized retailers carry it. For an Ecuador purchase, ask DJI-authorized dealers in Guayaquil about the official warranty. The FCC ban affects US sales, not import into Ecuador.',eta:'Not guaranteed by Dec 7',urg:3,verify:'Exception: availability, warranty and delivery date not guaranteed.'},
+{id:'zelda',cat:'exc',al:'ns',brand:'Nintendo',name:'Zelda / Ocarina of Time remake bundle',ret:'Amazon',url:'https://www.nintendo.com/us/',price:0,colors:[['—','']],sizes:['—'],spec:'No official Ocarina of Time remake bundle was found today.',fit:'Rumours are left out on purpose. Add the Mario Kart bundle instead.',eta:'—',urg:0,verify:'Not purchasable.'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let st={tab:'all',sel:{},cart:[],fav:[],cmp:[]};
+try{const s=JSON.parse(localStorage.getItem('mcmCat')||'{}');st.cart=s.cart||[];st.fav=s.fav||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('mcmCat',JSON.stringify({cart:st.cart,fav:st.fav}))}catch(e){}};
+P.forEach(p=>st.sel[p.id]={c:0,s:''});
+const get=id=>P.find(p=>p.id===id);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1600)};
+$('#tabs').innerHTML=CATS.map(([k,v])=>`<button data-t="${k}" class="${k==='all'?'on':''}">${v}</button>`).join('');
+const opt=(arr,lab)=>`<option value="">${lab}</option>`+[...new Set(arr)].sort().map(v=>`<option>${esc(v)}</option>`).join('');
+$('#fBrand').innerHTML=opt(P.map(p=>p.brand),'All brands');
+$('#fRet').innerHTML=opt(P.map(p=>p.ret),'All retailers');
+const ph=(p,ci)=>{const im=p.colors[ci][1];return im?`<img src="${esc(im)}" alt="${esc(p.brand+' '+p.name+' '+p.colors[ci][0])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=noimg>Photo blocked here<br><a href=&quot;${esc(p.url)}&quot; target=_blank rel=noopener>See photos at ${esc(p.ret)} ↗</a></div>'">`:`<div class="noimg">${esc(p.brand)}<br><b>${esc(p.name)}</b><br><a href="${esc(p.url)}" target="_blank" rel="noopener">See photos at ${esc(p.ret)} ↗</a></div>`};
+function render(){
+  const b=$('#fBrand').value,r=$('#fRet').value,mx=+$('#fPrice').value,sz=$('#fSize').value.trim().toLowerCase(),so=$('#fSort').value;
+  let L=P.filter(p=>st.tab==='all'?p.cat!=='exc':st.tab==='fav'?st.fav.includes(p.id):(st.tab==='tech'?p.tw:p.cat===st.tab)).filter(p=>(!b||p.brand===b)&&(!r||p.ret===r)&&p.price<=mx&&(!sz||p.sizes.some(x=>x.toLowerCase()===sz)));
+  const d=p=>p.was?(p.was-p.price)/p.was:0;
+  L.sort(so==='low'?(a,c)=>a.price-c.price:so==='high'?(a,c)=>c.price-a.price:so==='disc'?(a,c)=>d(c)-d(a):(a,c)=>c.urg-a.urg||d(c)-d(a));
+  $('#grid').innerHTML=L.length?L.map(p=>{const s=st.sel[p.id],pc=d(p);return `<article class="card">
+  <div class="ph" id="ph-${p.id}">${ph(p,s.c)}${p.ends?`<span class="tag">Ends ${esc(p.ends)}</span>`:pc>=.4?`<span class="tag soft">${Math.round(pc*100)}% off</span>`:''}<button class="fav ${st.fav.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="Favorite">${st.fav.includes(p.id)?'♥':'♡'}</button></div>
+  <div class="body"><div class="b1"><span>${esc(p.brand)}</span><span>${esc(p.ret)}</span></div>
+  <h3>${esc(p.name)}</h3>
+  <div class="price">${p.price?`<b>${money(p.price)}</b>`:'<b>—</b>'}${p.was?`<s>${money(p.was)}</s><em>−${Math.round(pc*100)}%</em>`:''}</div>
+  ${p.colors.length>1||p.colors[0][0]!=='—'?`<div class="sw">${p.colors.map((c,i)=>`<button data-col="${p.id}:${i}" class="${i===s.c?'on':''}">${esc(c[0])}</button>`).join('')}</div>`:''}
+  <div class="sw">${p.sizes.map(z=>`<button data-sz="${p.id}:${esc(z)}" class="${z===s.s?'on':''}">${esc(z)}</button>`).join('')}</div>
+  <div class="spec">${esc(p.spec)}</div><div class="fit">${esc(p.fit)}</div>
+  <div class="meta">ETA ${esc(p.eta)} · ${esc(shipTxt(p.ret))}${p.alt?' · '+esc(p.alt):''}</div>
+  ${p.verify?`<div class="verify">Verify: ${esc(p.verify)}</div>`:''}
+  <label class="cmp"><input type="checkbox" data-cmp="${p.id}" ${st.cmp.includes(p.id)?'checked':''}> Compare</label>
+  <div class="act">${p.price?`<button class="add" data-add="${p.id}">Add to cart</button>`:''}<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">Open at ${esc(p.ret)} ↗</a></div></div></article>`}).join(''):'<p style="color:var(--mute)">Nothing matches these filters.</p>';
+}
+function shipTxt(r){const s=SHIP[r]||[0,0];return s[1]===0?'Free shipping':s[0]>=999?'≈'+money(s[1])+' shipping':'Free over $'+s[0]}
+function totals(){
+  let sub=0,save=0,ship=0;const byR={},byA={};
+  st.cart.forEach(i=>{const p=get(i.id);if(!p)return;const t=p.price*i.q;sub+=t;if(p.was)save+=(p.was-p.price)*i.q;(byR[p.ret]=byR[p.ret]||[]).push(i);byA[p.al]=(byA[p.al]||0)+t});
+  Object.keys(byR).forEach(r=>{const s=SHIP[r]||[0,0];const rs=byR[r].reduce((a,i)=>a+get(i.id).price*i.q,0);if(rs<s[0]||s[0]>=999)ship+=s[1]});
+  const tax=sub*0.07,tot=sub+tax+ship;return{sub,save,ship,tax,tot,left:5000-tot,byR,byA};
+}
+function renderCart(){
+  const T=totals();
+  $('#cCount').textContent=st.cart.reduce((a,i)=>a+i.q,0);
+  $('#tTot').textContent=money(T.tot);$('#tLeft').textContent=money(T.left);$('#tSave').textContent=money(T.save);
+  $('#fill').style.width=Math.min(100,T.tot/50)+'%';$('#meter').classList.toggle('over',T.left<0);
+  $('#alloc').innerHTML=Object.entries(AL).map(([k,[n,v]])=>{const u=T.byA[k]||0;return `<div class="${u>v?'x':''}">${esc(n)}<br><b>${money(u)}</b> of $${v}<i><span style="width:${Math.min(100,u/v*100)}%"></span></i></div>`}).join('')+`<div>Tax, shipping & buffer<br><b>${money(T.tax+T.ship)}</b> of $400<i><span style="width:${Math.min(100,(T.tax+T.ship)/4)}%"></span></i></div>`;
+  $('#cartList').innerHTML=st.cart.length?Object.entries(T.byR).map(([r,items])=>`<div class="grp"><h4>${esc(r)} · ${esc(shipTxt(r))}</h4>${items.map(i=>{const p=get(i.id),im=p.colors[i.c][1];return `<div class="li">${im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:'<div class="ni"></div>'}<div><div class="n">${esc(p.brand)} ${esc(p.name)}</div><div class="v">${esc(p.colors[i.c][0])}${i.s?' · '+esc(i.s):''} · ${money(p.price)}</div><div class="qty"><button data-q="${i.k}:-1" aria-label="Less">−</button><span>${i.q}</span><button data-q="${i.k}:1" aria-label="More">+</button><button data-rm="${i.k}" aria-label="Remove" style="width:auto;padding:0 8px">Remove</button></div></div><b>${money(p.price*i.q)}</b></div>`}).join('')}</div>`).join(''):'<p style="color:var(--mute)">Your cart is empty. Tap "Add to cart" on anything you like.</p>';
+  $('#tot').innerHTML=`<div><span>Starting budget</span><span>$5,000.00</span></div><div><span>Merchandise</span><span>${money(T.sub)}</span></div><div><span>Est. shipping</span><span>${money(T.ship)}</span></div><div><span>Est. sales tax (7% Palm Beach)</span><span>${money(T.tax)}</span></div><div class="big"><span>Total</span><span>${money(T.tot)}</span></div><div class="${T.left<0?'over':''}"><span>${T.left<0?'Over budget by':'Remaining'}</span><span>${money(Math.abs(T.left))}</span></div><div><span>Verified savings</span><span>${money(T.save)}</span></div><div class="btns"><button id="copy">Copy list</button><a class="ghost" id="dl" href="#">Download .txt</a></div>`;
+  try{$('#dl').href=URL.createObjectURL(new Blob([listText()],{type:'text/plain'}));$('#dl').download='cyber-monday-shopping-list.txt'}catch(e){$('#dl').style.display='none'}
+}
+function listText(){const T=totals();let t='CYBER MONDAY SHOPPING LIST — ship to West Palm Beach, FL\n\n';Object.entries(T.byR).forEach(([r,items])=>{t+=r.toUpperCase()+'\n';items.forEach(i=>{const p=get(i.id);t+=`- ${p.brand} ${p.name} | ${p.colors[i.c][0]} | size ${i.s||'—'} | qty ${i.q} | ${money(p.price)} each | ${p.url}\n`});t+='\n'});return t+`Merchandise ${money(T.sub)} | Shipping ${money(T.ship)} | Tax ${money(T.tax)} | TOTAL ${money(T.tot)} | Remaining ${money(T.left)}\n`}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.t){st.tab=t.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===t));render()}
+  else if(t.dataset.col){const[id,i]=t.dataset.col.split(':');st.sel[id].c=+i;render()}
+  else if(t.dataset.sz){const k=t.dataset.sz,id=k.split(':')[0];st.sel[id].s=k.slice(id.length+1);render()}
+  else if(t.dataset.fav){const id=t.dataset.fav;st.fav=st.fav.includes(id)?st.fav.filter(x=>x!==id):[...st.fav,id];save();render()}
+  else if(t.dataset.add){const p=get(t.dataset.add),s=st.sel[p.id];if(p.sizes.length>1&&!s.s){toast('Pick a size first');return}const sz=s.s||p.sizes[0],k=p.id+'|'+s.c+'|'+sz,ex=st.cart.find(i=>i.k===k);ex?ex.q++:st.cart.push({k,id:p.id,c:s.c,s:sz,q:1});save();renderCart();toast('Added · '+money(totals().left)+' left')}
+  else if(t.dataset.q){const[k,d]=t.dataset.q.split(/:(?=-?1$)/),i=st.cart.find(x=>x.k===k);i.q+=+d;if(i.q<1)st.cart=st.cart.filter(x=>x!==i);save();renderCart()}
+  else if(t.dataset.rm){st.cart=st.cart.filter(x=>x.k!==t.dataset.rm);save();renderCart()}
+  else if(t.id==='openCart')$('#drawer').classList.add('open');
+  else if(t.id==='closeCart')$('#drawer').classList.remove('open');
+  else if(t.id==='copy'){navigator.clipboard.writeText(listText()).then(()=>toast('List copied'),()=>toast('Copy blocked, use Download'))}
+  else if(t.id==='cmpGo'){openCmp()}
+  else if(t.id==='mClose')$('#modal').style.display='none';
+});
+document.addEventListener('change',e=>{const c=e.target.dataset.cmp;if(c){st.cmp=e.target.checked?[...st.cmp,c].slice(-3):st.cmp.filter(x=>x!==c);$('#cmpbar').style.display=st.cmp.length?'flex':'none';$('#cmpN').textContent=st.cmp.length+' selected (max 3)';render()}});
+['#fBrand','#fRet','#fPrice','#fSort'].forEach(s=>$(s).addEventListener('change',render));$('#fSize').addEventListener('input',render);
+function openCmp(){const L=st.cmp.map(get),row=(l,f)=>`<tr><th>${l}</th>${L.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`;
+  $('#mBody').innerHTML=`<div class="scroll"><table>${row('',p=>{const im=p.colors[st.sel[p.id].c][1];return im?`<img src="${esc(im)}" alt="" referrerpolicy="no-referrer">`:''})}${row('Item',p=>'<b>'+esc(p.brand+' '+p.name)+'</b>')}${row('Price',p=>money(p.price)+(p.was?' <s>'+money(p.was)+'</s>':''))}${row('Retailer',p=>esc(p.ret))}${row('Specs',p=>esc(p.spec))}${row('Fit / use',p=>esc(p.fit))}${row('ETA',p=>esc(p.eta))}${row('Link',p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener">Open ↗</a>`)}</table></div>`;$('#modal').style.display='grid'}
+render();renderCart();
+}
+</script>
+</body>
+</html>
